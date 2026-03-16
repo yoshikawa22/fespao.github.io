@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FESPAO — Fédération des Étudiants en Sciences Pharmaceutiques de l'Afrique de l'Ouest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { transition: background-color 0.35s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+    body { font-family: 'Sora', 'Segoe UI', sans-serif; }
+
+    /* MODE CLAIR */
+    html.light body { background-color: #f9fafb; color: #111827; }
+
+    html.light .site-nav { background: #ffffff; border-bottom: 1px solid #e5e7eb; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+    html.light .nav-brand { color: #111827; }
+    html.light .nav-sub { color: #15803d; }
+    html.light .nav-link { color: #4b5563; }
+    html.light .nav-link:hover { color: #15803d; }
+    html.light .nav-link::after { background: #15803d; }
+    html.light .mobile-menu { background: #ffffff; border-top: 1px solid #f3f4f6; }
+    html.light .mobile-link { color: #374151; }
+
+    html.light .stats-bar { background: #ffffff; border-bottom: 1px solid #f3f4f6; }
+    html.light .stat-num { color: #15803d; }
+    html.light .stat-label { color: #6b7280; }
+
+    html.light .section-alt { background: #f9fafb; }
+    html.light .section-white { background: #ffffff; }
+
+    html.light .section-label { color: #15803d; border-color: #16a34a; }
+    html.light .section-title { color: #111827; }
+    html.light .section-title span { color: #15803d; }
+    html.light .body-text { color: #6b7280; }
+    html.light .strong-text { color: #111827; }
+
+    html.light .check-icon { color: #16a34a; }
+
+    html.light .quote-card { background: linear-gradient(135deg, #15803d, #166534); }
+    html.light .quote-text { color: #ffffff; }
+    html.light .quote-sub { color: #bbf7d0; }
+
+    html.light .mission-card { background: #f9fafb; border: 1px solid #e5e7eb; }
+    html.light .mission-card:hover { box-shadow: 0 20px 50px rgba(22,163,74,0.15); transform: translateY(-8px); }
+    html.light .mission-icon-wrap { background: #dcfce7; }
+    html.light .mission-icon { color: #15803d; }
+    html.light .mission-title { color: #111827; }
+    html.light .mission-text { color: #6b7280; }
+    html.light .mission-card-featured { background: #15803d; border: none; }
+    html.light .mission-card-featured .mission-icon-wrap { background: rgba(255,255,255,0.2); }
+    html.light .mission-card-featured .mission-icon { color: #ffffff; }
+    html.light .mission-card-featured .mission-title { color: #ffffff; }
+    html.light .mission-card-featured .mission-text { color: #bbf7d0; }
+
+    html.light .member-card { background: #ffffff; border: 1px solid #e5e7eb; }
+    html.light .member-card:hover { box-shadow: 0 20px 50px rgba(22,163,74,0.15); transform: translateY(-8px); }
+    html.light .member-name { color: #111827; }
+    html.light .member-role { color: #15803d; }
+    html.light .member-country { color: #9ca3af; }
+    html.light .member-bio { color: #d1d5db; border-color: #e5e7eb; }
+    html.light .member-pin { color: #22c55e; }
+
+    html.light .values-wrap { border: 1px solid #e5e7eb; }
+    html.light .value-card { background: #f9fafb; border-right: 1px solid #e5e7eb; }
+    html.light .value-card:hover { background: #f0fdf4; }
+    html.light .value-letter { color: rgba(22,163,74,0.1); }
+    html.light .value-title { color: #111827; }
+    html.light .value-text { color: #6b7280; }
+    html.light .value-card-featured { background: #15803d; border-right: 1px solid #166534; }
+    html.light .value-card-featured:hover { background: #166534; }
+    html.light .value-card-featured .value-letter { color: rgba(255,255,255,0.08); }
+    html.light .value-card-featured .value-title { color: #ffffff; }
+    html.light .value-card-featured .value-text { color: #bbf7d0; }
+
+    html.light .contact-section { background: #f9fafb; }
+    html.light .contact-title { color: #111827; }
+    html.light .contact-text { color: #6b7280; }
+    html.light .btn-secondary { border: 2px solid #d1d5db; color: #374151; }
+    html.light .btn-secondary:hover { border-color: #15803d; color: #15803d; }
+
+    html.light .site-footer { background: #111827; }
+    html.light .footer-brand { color: #ffffff; }
+    html.light .footer-sub { color: #4ade80; }
+    html.light .footer-copy { color: #6b7280; }
+    html.light .footer-icon { color: #6b7280; }
+    html.light .footer-icon:hover { color: #4ade80; }
+
+    html.light .toggle-btn { background: #f3f4f6; border: 1px solid #d1d5db; color: #374151; }
+    html.light .toggle-btn:hover { background: #e5e7eb; }
+
+    /* MODE SOMBRE */
+    html.dark body { background-color: #09090b; color: #f4f4f5; }
+
+    html.dark .site-nav { background: rgba(0,0,0,0.92); border-bottom: 1px solid rgba(22,163,74,0.15); backdrop-filter: blur(12px); }
+    html.dark .nav-brand { color: #f4f4f5; }
+    html.dark .nav-sub { color: #4ade80; }
+    html.dark .nav-link { color: rgba(255,255,255,0.65); }
+    html.dark .nav-link:hover { color: #4ade80; }
+    html.dark .nav-link::after { background: #4ade80; }
+    html.dark .mobile-menu { background: #18181b; border-top: 1px solid #27272a; }
+    html.dark .mobile-link { color: #d4d4d8; }
+
+    html.dark .stats-bar { background: #18181b; border-bottom: 1px solid #27272a; }
+    html.dark .stat-num { color: #4ade80; }
+    html.dark .stat-label { color: #71717a; }
+
+    html.dark .section-alt { background: #09090b; }
+    html.dark .section-white { background: #18181b; }
+
+    html.dark .section-label { color: #4ade80; border-color: #4ade80; }
+    html.dark .section-title { color: #f4f4f5; }
+    html.dark .section-title span { color: #4ade80; }
+    html.dark .body-text { color: #a1a1aa; }
+    html.dark .strong-text { color: #f4f4f5; }
+
+    html.dark .check-icon { color: #4ade80; }
+
+    html.dark .quote-card { background: linear-gradient(135deg, rgba(22,163,74,0.25), rgba(15,79,38,0.6)); border: 1px solid rgba(74,222,128,0.2); }
+    html.dark .quote-text { color: #ffffff; }
+    html.dark .quote-sub { color: #4ade80; }
+
+    html.dark .mission-card { background: #09090b; border: 1px solid #27272a; }
+    html.dark .mission-card:hover { box-shadow: 0 20px 50px rgba(74,222,128,0.12); transform: translateY(-8px); }
+    html.dark .mission-icon-wrap { background: rgba(74,222,128,0.1); }
+    html.dark .mission-icon { color: #4ade80; }
+    html.dark .mission-title { color: #f4f4f5; }
+    html.dark .mission-text { color: #71717a; }
+    html.dark .mission-card-featured { background: rgba(22,163,74,0.18); border: 1px solid rgba(74,222,128,0.3); }
+    html.dark .mission-card-featured .mission-icon-wrap { background: rgba(74,222,128,0.15); }
+    html.dark .mission-card-featured .mission-icon { color: #4ade80; }
+    html.dark .mission-card-featured .mission-title { color: #f4f4f5; }
+    html.dark .mission-card-featured .mission-text { color: #a1a1aa; }
+
+    html.dark .member-card { background: #18181b; border: 1px solid #27272a; }
+    html.dark .member-card:hover { box-shadow: 0 20px 60px rgba(74,222,128,0.12); transform: translateY(-8px); }
+    html.dark .member-name { color: #f4f4f5; }
+    html.dark .member-role { color: #4ade80; }
+    html.dark .member-country { color: #52525b; }
+    html.dark .member-bio { color: #3f3f46; border-color: #3f3f46; }
+    html.dark .member-pin { color: #4ade80; }
+
+    html.dark .values-wrap { border: 1px solid #27272a; }
+    html.dark .value-card { background: #09090b; border-right: 1px solid #27272a; }
+    html.dark .value-card:hover { background: rgba(22,163,74,0.08); }
+    html.dark .value-letter { color: rgba(74,222,128,0.06); }
+    html.dark .value-title { color: #f4f4f5; }
+    html.dark .value-text { color: #71717a; }
+    html.dark .value-card-featured { background: rgba(22,163,74,0.2); border-right: 1px solid rgba(74,222,128,0.2); }
+    html.dark .value-card-featured:hover { background: rgba(22,163,74,0.3); }
+    html.dark .value-card-featured .value-letter { color: rgba(74,222,128,0.06); }
+    html.dark .value-card-featured .value-title { color: #f4f4f5; }
+    html.dark .value-card-featured .value-text { color: #a1a1aa; }
+
+    html.dark .contact-section { background: #09090b; }
+    html.dark .contact-title { color: #f4f4f5; }
+    html.dark .contact-text { color: #71717a; }
+    html.dark .btn-secondary { border: 2px solid #3f3f46; color: #d4d4d8; }
+    html.dark .btn-secondary:hover { border-color: #4ade80; color: #4ade80; }
+
+    html.dark .site-footer { background: #000000; border-top: 1px solid #18181b; }
+    html.dark .footer-brand { color: #ffffff; }
+    html.dark .footer-sub { color: #4ade80; }
+    html.dark .footer-copy { color: #52525b; }
+    html.dark .footer-icon { color: #52525b; }
+    html.dark .footer-icon:hover { color: #4ade80; }
+
+    html.dark .toggle-btn { background: #27272a; border: 1px solid #3f3f46; color: #d4d4d8; }
+    html.dark .toggle-btn:hover { background: #3f3f46; }
+
+    /* PARTAGÉ */
+    .hero-bg { background: linear-gradient(135deg, #0f4f26 0%, #1a7a3c 60%, #2ea84f 100%); }
+    .member-card { border-radius: 1.5rem; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .mission-card { border-radius: 1.5rem; padding: 2rem; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .member-img { width: 100%; height: 280px; object-fit: cover; object-position: top; display: block; }
+    .scroll-fade { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .scroll-fade.visible { opacity: 1; transform: translateY(0); }
+    .nav-link { position: relative; transition: color 0.2s; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; transition: width 0.3s; }
+    .nav-link:hover::after { width: 100%; }
+    .member-border { border-top: 4px solid #16a34a; }
+  </style>
+</head>
+<body>
+
+<!-- BARRE DE NAVIGATION -->
+<nav class="site-nav sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <img src="img/logo .jpeg" alt="FESPAO Logo" class="h-11 w-11 rounded-full border-2 border-green-600 object-cover">
+      <div>
+        <span class="nav-brand text-xl font-bold tracking-widest">FESPAO</span>
+        <p class="nav-sub text-xs tracking-wider hidden sm:block font-semibold">UNION · RIGUEUR · EXCELLENCE</p>
+      </div>
+    </div>
+    <div class="hidden md:flex gap-8 text-sm font-semibold items-center">
+      <a href="#accueil" class="nav-link transition">Accueil</a>
+      <a href="#apropos" class="nav-link transition">À propos</a>
+      <a href="#mission" class="nav-link transition">Mission</a>
+      <a href="#fondateurs" class="nav-link transition">Fondateurs</a>
+      <a href="#valeurs" class="nav-link transition">Valeurs</a>
+      <a href="#contact" class="nav-link transition">Contact</a>
+      <!-- Bouton de basculement -->
+      <button id="theme-toggle" onclick="toggleTheme()" class="toggle-btn flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold cursor-pointer">
+        <i id="theme-icon" class="fas fa-moon text-sm"></i>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+    <div class="flex items-center gap-3 md:hidden">
+      <button onclick="toggleTheme()" class="toggle-btn px-3 py-2 rounded-full text-sm cursor-pointer">
+        <i id="theme-icon-mobile" class="fas fa-moon"></i>
+      </button>
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="nav-brand text-xl">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden mobile-menu px-6 py-4 flex flex-col gap-4 text-sm">
+    <a href="#accueil" class="mobile-link hover:text-green-500 font-medium">Accueil</a>
+    <a href="#apropos" class="mobile-link hover:text-green-500 font-medium">À propos</a>
+    <a href="#mission" class="mobile-link hover:text-green-500 font-medium">Mission</a>
+    <a href="#fondateurs" class="mobile-link hover:text-green-500 font-medium">Fondateurs</a>
+    <a href="#valeurs" class="mobile-link hover:text-green-500 font-medium">Valeurs</a>
+    <a href="#contact" class="mobile-link hover:text-green-500 font-medium">Contact</a>
+  </div>
+</nav>
+
+<!-- SECTION PRINCIPALE -->
+<section id="accueil" class="hero-bg text-center py-36 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(90deg,#fff 0,#fff 1px,transparent 1px,transparent 60px),repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 60px);"></div>
+  <div class="max-w-5xl mx-auto px-6 relative z-10">
+    <img src="img/logo .jpeg" alt="FESPAO Logo" class="h-28 w-28 rounded-full mx-auto mb-8 border-4 border-white/40 shadow-2xl object-cover">
+    <div class="inline-flex items-center gap-2 bg-white/15 border border-white/25 text-green-100 text-xs font-semibold px-5 py-2 rounded-full mb-6 tracking-widest uppercase">
+      <span class="w-2 h-2 bg-green-300 rounded-full animate-pulse"></span>
+      Afrique de l'Ouest · Pharmacie · Communauté estudiantine
+    </div>
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight text-white">
+      La Fédération qui unit<br>les <span class="text-green-200 underline decoration-wavy decoration-green-300">futurs pharmaciens</span><br>de l'Afrique de l'Ouest
+    </h1>
+    <p class="text-xl mb-10 text-green-100 max-w-2xl mx-auto">
+      FESPAO — Fédération des Étudiants en Sciences Pharmaceutiques de l'Afrique de l'Ouest
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#fondateurs" class="inline-block bg-white text-green-800 font-bold px-10 py-4 rounded-full hover:bg-green-50 transition text-base shadow-lg">
+        Voir les fondateurs <i class="fas fa-arrow-down ml-2"></i>
+      </a>
+      <a href="#mission" class="inline-block border-2 border-white/60 text-white font-semibold px-10 py-4 rounded-full hover:bg-white/10 transition text-base">
+        Notre mission
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTIQUES -->
+<section class="stats-bar py-14 border-b">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="scroll-fade"><p class="stat-num text-4xl font-extrabold">15+</p><p class="stat-label text-sm mt-1 tracking-wide">Pays membres</p></div>
+      <div class="scroll-fade"><p class="stat-num text-4xl font-extrabold">5 000+</p><p class="stat-label text-sm mt-1 tracking-wide">Étudiants fédérés</p></div>
+      <div class="scroll-fade"><p class="stat-num text-4xl font-extrabold">10+</p><p class="stat-label text-sm mt-1 tracking-wide">Années d'existence</p></div>
+      <div class="scroll-fade"><p class="stat-num text-4xl font-extrabold">50+</p><p class="stat-label text-sm mt-1 tracking-wide">Événements organisés</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos" class="section-alt py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div class="scroll-fade">
+        <span class="section-label text-xs font-bold tracking-widest uppercase border-l-4 pl-3">Qui sommes-nous</span>
+        <h2 class="section-title text-4xl md:text-5xl font-extrabold mt-4 mb-6 leading-tight">
+          Une fédération au cœur de <span>la pharmacie africaine</span>
+        </h2>
+        <p class="body-text text-lg leading-relaxed mb-6">
+          La FESPAO est une organisation estudiantine panafricaine qui regroupe les étudiants en sciences pharmaceutiques de l'Afrique de l'Ouest. Elle œuvre pour l'excellence académique, la solidarité et le rayonnement de la pharmacie sur le continent.
+        </p>
+        <p class="body-text text-lg leading-relaxed">
+          Fondée sur les valeurs d'<strong class="strong-text">Union</strong>, de <strong class="strong-text">Rigueur</strong> et d'<strong class="strong-text">Excellence</strong>, la FESPAO forme un pont entre les futures générations de pharmaciens de la sous-région.
+        </p>
+        <ul class="mt-8 space-y-3 text-base">
+          <li class="flex items-center gap-3"><i class="check-icon fas fa-check-circle"></i><span class="body-text">Réseau estudiantin panafricain</span></li>
+          <li class="flex items-center gap-3"><i class="check-icon fas fa-check-circle"></i><span class="body-text">Promotion de l'excellence académique</span></li>
+          <li class="flex items-center gap-3"><i class="check-icon fas fa-check-circle"></i><span class="body-text">Développement professionnel des membres</span></li>
+          <li class="flex items-center gap-3"><i class="check-icon fas fa-check-circle"></i><span class="body-text">Solidarité entre étudiants de la sous-région</span></li>
+        </ul>
+      </div>
+      <div class="scroll-fade quote-card rounded-3xl p-10 shadow-xl">
+        <i class="fas fa-mortar-pestle text-6xl text-green-300 mb-6"></i>
+        <blockquote class="quote-text text-2xl font-semibold leading-snug italic">
+          "Former les pharmaciens leaders de demain pour l'Afrique de l'Ouest."
+        </blockquote>
+        <div class="mt-8 flex items-center gap-3">
+          <img src="img/logo .jpeg" class="h-12 w-12 rounded-full object-cover border-2 border-green-400">
+          <div>
+            <p class="quote-text font-semibold">FESPAO</p>
+            <p class="quote-sub text-sm">Afrique de l'Ouest</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="section-white py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-fade">
+      <span class="section-label text-xs font-bold tracking-widest uppercase border-l-4 pl-3">Ce que nous défendons</span>
+      <h2 class="section-title text-4xl md:text-5xl font-extrabold mt-4">Notre <span>Mission</span></h2>
+      <p class="body-text mt-4 max-w-xl mx-auto">Trois piliers fondamentaux guident chacune de nos actions au sein de la fédération.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="mission-card scroll-fade">
+        <div class="mission-icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-6">
+          <i class="mission-icon fas fa-graduation-cap text-2xl"></i>
+        </div>
+        <h3 class="mission-title text-xl font-bold mb-4">Excellence Académique</h3>
+        <p class="mission-text leading-relaxed">Promouvoir la rigueur scientifique et l'excellence dans les études pharmaceutiques à travers toute l'Afrique de l'Ouest.</p>
+      </div>
+      <div class="mission-card mission-card-featured scroll-fade shadow-xl">
+        <div class="mission-icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-6">
+          <i class="mission-icon fas fa-hands-helping text-2xl"></i>
+        </div>
+        <h3 class="mission-title text-xl font-bold mb-4">Solidarité & Union</h3>
+        <p class="mission-text leading-relaxed">Tisser des liens solides entre étudiants en pharmacie de la sous-région, favorisant l'entraide et la fraternité estudiantine.</p>
+      </div>
+      <div class="mission-card scroll-fade">
+        <div class="mission-icon-wrap w-14 h-14 rounded-2xl flex items-center justify-center mb-6">
+          <i class="mission-icon fas fa-globe-africa text-2xl"></i>
+        </div>
+        <h3 class="mission-title text-xl font-bold mb-4">Rayonnement Africain</h3>
+        <p class="mission-text leading-relaxed">Valoriser et développer les sciences pharmaceutiques en Afrique, en soutenant la recherche et l'innovation locale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FONDATEURS -->
+<section id="fondateurs" class="section-alt py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="mb-16 scroll-fade">
+      <span class="section-label text-xs font-bold tracking-widest uppercase border-l-4 pl-3">Les visages de la FESPAO</span>
+      <h2 class="section-title text-4xl md:text-5xl font-extrabold mt-4 mb-4">Membres <span>Fondateurs</span></h2>
+      <p class="body-text text-lg max-w-xl">Ces femmes et ces hommes ont posé les fondations de notre fédération avec vision, détermination et amour pour la pharmacie africaine.</p>
+    </div>
+    <div class="grid md:grid-cols-4 gap-6">
+
+      <div class="member-card md:col-span-2 scroll-fade">
+        <img src="img/1.jpeg"  alt="Membre 1" class="w-full h-72 object-cover object-top">
+        <div class="p-6 member-border">
+          <p class="member-name text-lg font-bold">Ibrahim Soma SYLLA</p>
+          <p class="member-role text-sm font-semibold uppercase tracking-wider mt-1">Président</p>
+          <p class="member-country text-sm mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i>Mali</p>
+          <p class="member-bio text-sm mt-3 italic border-t border-dashed pt-3"> Etudiant en 5ème année de Pharmacie. Merci</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/2.jpeg" alt="Membre 2" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">NDOUMOU AYISSI GABRIEL FRANCELIN</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Vice-Président</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Guinée</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Doctorant en pharmacie. Chargé à l’organisation</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/3.jpeg" alt="Membre 3" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">BALDÉ Hadja Halimatou</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Vice présidente adjointe de la commission scientifique</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Nasser de Conakry</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Étudiante en 4ème année à l’université Gamal Abdel, Je souhaite un bon mandat à tout un chacun</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/13.jpeg" alt="Membre 13" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Roland KAO</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Vice-président adjoint à l'organisation</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> AEPHAT (Togo)</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">4ème année en pharmacie </p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/4.jpeg" alt="Membre 4" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Ndeye khadidiatou barry</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Secrétaire générale adjointe du BE</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Sénégal</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Étudiante en 5ème année</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/5.jpeg" alt="Membre 5" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Désiré Coulibaly</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Commissaire aux comptes adjoint de la fédération</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i>Guinée</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Doctorant en pharmacie de l'université Kofi anan</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/14.jpeg" alt="Membre 14" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">KOFFI KOUAME AGNIMEL</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Responsable Médias de la FESPAO MANDAT 2025-2026</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Abidjan Côte d'Ivoire</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">ÉTUDIANT EN 5ÈME ANNÉE à l'université Félix houphouet Boigny de Cocody</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/6.jpeg" alt="Membre 6" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">AKAN-KEKOU Clara</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Secrétaire Générale du BE</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Bénin</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Étudiante en 5ème année de pharmacie à la faculté des sciences de la santé</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/7.jpeg" alt="Membre 7" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Onésime Wendpayimdi SAWADOGO</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Président des immatures de la FESPAO</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Burkina Faso</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Étudiant en 5ème année de Pharmacie à l'Institut Supérieur des Sciences de la Santé C'est un honneur pour moi de vous apporter ma lumière pour ce mandat</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/8.jpeg" alt="Membre 8" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Abdoul Hakim Rafic Traore</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Commissaire aux comptes</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Burkina Faso</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3"> Étudiant en 4ème année à l'institut supérieur des sciences de la santé (INSSA).</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/9.jpeg" alt="Membre 9" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Aïssata DICKO</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Trésorière Générale du BE</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Mali</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3"> Étudiante en 3ème année pharmacie à l'Université des Sciences des techniques et des technologies de Bamako.</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/10.jpeg" alt="Membre 10" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Jacob Ogobassa POUDIOUGOU</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Vice Président de la commission scientifique</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Mali</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Interne en pharmacie à l'université des sciences des techniques et des technologies de Bamako</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/11.jpeg" alt="Membre 11" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Papa Momar Diop</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Vice président adjoint chargé à la commission Média et informations</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Sénégal🇸e</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Étudiant en 4ème année de pharmacie à l’université cheikh Anta Diop de Dakar</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/12.jpeg" alt="Membre 12" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Yahaya Aboubacar</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Adjoint au Chargé des Relations Extérieures</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Niger</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Étudiant en 4ème année de Pharmacie à la Faculté des Sciences de la Santé De l'université Abdou Moumouni Dioffo de Niamey.</p>
+        </div>
+      </div>
+
+      <div class="member-card scroll-fade">
+        <img src="img/15.jpeg" alt="Membre 15" class="member-img">
+        <div class="p-5 member-border">
+          <p class="member-name text-base font-bold">Germain ZIAGNON</p>
+          <p class="member-role text-xs font-semibold uppercase tracking-wider mt-1">Vice-Président</p>
+          <p class="member-country text-xs mt-1 flex items-center gap-1"><i class="member-pin fas fa-map-marker-alt text-xs"></i> Togo</p>
+          <p class="member-bio text-xs mt-3 italic border-t border-dashed pt-3">Étudiant en pharmacie à l'université de Lomé.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<section id="valeurs" class="section-white py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 scroll-fade">
+      <span class="section-label text-xs font-bold tracking-widest uppercase border-l-4 pl-3">Ce qui nous guide</span>
+      <h2 class="section-title text-4xl md:text-5xl font-extrabold mt-4">Nos <span>Valeurs</span> Fondamentales</h2>
+    </div>
+    <div class="values-wrap grid md:grid-cols-3 rounded-3xl overflow-hidden">
+      <div class="value-card p-12 transition scroll-fade">
+        <p class="value-letter text-8xl font-black mb-4 leading-none">U</p>
+        <h3 class="value-title text-2xl font-bold mb-4">Union</h3>
+        <p class="value-text leading-relaxed">Unir les étudiants en pharmacie de toute l'Afrique de l'Ouest pour former une communauté forte, soudée, capable d'agir collectivement pour le bien commun.</p>
+      </div>
+      <div class="value-card value-card-featured p-12 transition scroll-fade">
+        <p class="value-letter text-8xl font-black mb-4 leading-none">R</p>
+        <h3 class="value-title text-2xl font-bold mb-4">Rigueur</h3>
+        <p class="value-text leading-relaxed">Maintenir les plus hauts standards académiques et éthiques dans la pratique pharmaceutique, pour former des professionnels compétents et intègres.</p>
+      </div>
+      <div class="value-card p-12 transition scroll-fade" style="border-right:none;">
+        <p class="value-letter text-8xl font-black mb-4 leading-none">E</p>
+        <h3 class="value-title text-2xl font-bold mb-4">Excellence</h3>
+        <p class="value-text leading-relaxed">Viser toujours plus haut dans nos engagements, études et actions au service de la santé publique africaine et du développement durable du continent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section py-24">
+  <div class="max-w-4xl mx-auto px-6 text-center scroll-fade">
+    <span class="section-label text-xs font-bold tracking-widest uppercase border-l-4 pl-3">Rejoignez-nous</span>
+    <h2 class="contact-title text-5xl md:text-7xl font-extrabold mt-4 mb-6 leading-tight">
+      Rejoignez la <span class="text-green-600">FESPAO</span>
+    </h2>
+    <p class="contact-text text-xl mb-10 max-w-xl mx-auto">
+      Vous êtes étudiant(e) en sciences pharmaceutiques en Afrique de l'Ouest ? Rejoignez notre réseau et construisez avec nous la pharmacie africaine de demain.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a id="contact-email-btn" href="Fespaoofficiel@gmail.com" onclick="sendEmail(); return false;" class="inline-flex items-center gap-3 bg-green-700 hover:bg-green-800 text-white font-bold px-10 py-4 rounded-full transition text-base shadow-lg">
+        <i class="fas fa-envelope"></i> Nous écrire
+      </a>
+      <a href="#fondateurs" class="btn-secondary inline-flex items-center gap-3 font-semibold px-10 py-4 rounded-full transition text-base">
+        <i class="fas fa-users"></i> Voir les fondateurs
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PIED DE PAGE -->
+<footer class="site-footer py-12">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-center items-center gap-6">
+    <p class="footer-copy text-sm text-center">
+      © 2026 FESPAO. Realiser par Groupe Simplon | Tout droit reservrés
+    </p>
+    <div class="flex gap-4">
+      <a href="https://vt.tiktok.com/ZSua6EJvJ/" class="footer-icon transition"><i class="fab fa-tiktok text-xl"></i></a>
+      <a href="https://www.facebook.com/share/1Chw1VaXLV/" class="footer-icon transition"><i class="fab fa-facebook text-xl"></i></a>
+      <a href="https://www.instagram.com/fespao.officiel?igsh=MXJ6NzluYjBtdHc0aQ==" class="footer-icon transition"><i class="fab fa-instagram text-xl"></i></a>
+      <a href="https://www.linkedin.com/posts/fespao-f%C3%A9d%C3%A9ration-des-%C3%A9tudiants-en-sciences-pharmaceutiques-de-l%E2%80%99afrique-de-l%E2%80%99ouest_journaezedesdroitsdelafemme-8mars-fespao-activity-7436367226636505088-GEq7?utm_source=share&utm_medium=member_android&rcm=ACoAADAwHWEBnd7-xiXe7gyDSsXENM-IvYpw5nc" class="footer-icon transition"><i class="fab fa-linkedin text-xl"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  //  SCROLL ANIMATION 
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.scroll-fade').forEach(el => observer.observe(el));
+
+  // THEME TOGGLE 
+  function applyTheme(theme) {
+    const html = document.documentElement;
+    html.classList.remove('light', 'dark');
+    html.classList.add(theme);
+    localStorage.setItem('fespao-theme', theme);
+    const icon = document.getElementById('theme-icon');
+    const iconMobile = document.getElementById('theme-icon-mobile');
+    const label = document.getElementById('theme-label');
+    if (theme === 'dark') {
+      if (icon) { icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); }
+      if (iconMobile) { iconMobile.classList.remove('fa-moon'); iconMobile.classList.add('fa-sun'); }
+      if (label) label.textContent = 'Light';
+    } else {
+      if (icon) { icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); }
+      if (iconMobile) { iconMobile.classList.remove('fa-sun'); iconMobile.classList.add('fa-moon'); }
+      if (label) label.textContent = 'Dark';
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  }
+
+  // Load saved theme or system preference
+  const saved = localStorage.getItem('fespao-theme');
+  if (saved) { applyTheme(saved); }
+  else if (window.matchMedia('(prefers-color-scheme: dark)').matches) { applyTheme('dark'); }
+  else { applyTheme('light'); }
+
+  function sendEmail() {
+    var u = 'Fespaoofficiel';
+    var d = 'gmail.com';
+    window.location.href = 'mai' + 'lto:' + u + '@' + d;
+  }
+
+  // Mobile menu
+  document.querySelectorAll('#mobile-menu a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+  });
+</script>
+
+</body>
+</html>
